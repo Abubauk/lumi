@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Lumi — эстетика для телефона</title>
 <meta name="description" content="Обои, иконки, красивые надписи с символами и трекер привычек">
 <meta name="theme-color" content="#FBF6F1" id="themeMeta">
@@ -424,7 +424,17 @@ html[data-theme=dark] .lg-ic{filter:drop-shadow(0 0 10px rgba(242,167,195,.45))}
 .stars-bg{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s}
 html[data-theme=dark] .stars-bg{opacity:1}
 .stars-bg i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFE3EE;box-shadow:0 0 6px #F2A7C3;animation:twk 3s ease-in-out infinite}
-.app>header,.app>main{position:relative;z-index:1}
+.app>main{position:relative;z-index:1}
+.app>header{position:-webkit-sticky;position:sticky;top:0;z-index:20}
+
+/* ===== надёжное закрепление и меню (iPhone / Telegram / Instagram) ===== */
+nav.tabs{left:0!important;right:0!important;margin:0 auto;transform:none!important;width:calc(100% - 24px);max-width:456px;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.live,.pv-sticky{position:relative!important;top:auto!important}
+.live.fx,.pv-sticky.fx{position:fixed!important;top:calc(56px + env(safe-area-inset-top,0px))!important;left:0;right:0;margin-left:auto;margin-right:auto}
+.live.fx{width:calc(min(100vw,480px) - 32px);z-index:16}
+.pv-sticky.fx{width:min(100vw,480px);z-index:15}
+.stick-ph{display:none}
+.stick-ph.on{display:block}
 </style>
 </head>
 <body>
@@ -1266,6 +1276,38 @@ function initTrack(){
   };
   renderAll();
 }
+
+/* ---------- закрепление без position:sticky ---------- */
+(function(){
+  const items = [];
+  function setup(elm){
+    if (!elm) return;
+    const ph = el('div', { class: 'stick-ph' });
+    elm.parentNode.insertBefore(ph, elm);
+    items.push({ elm, ph, block: elm.closest('.block') });
+  }
+  setup($('#live')); setup($('.pv-sticky'));
+  let ticking = false;
+  function update(){
+    ticking = false;
+    const head = $('header').getBoundingClientRect().bottom;
+    for (const it of items){
+      if (!it.elm.offsetParent && !it.elm.classList.contains('fx')) continue;
+      const anchor = (it.ph.classList.contains('on') ? it.ph : it.elm).getBoundingClientRect();
+      const blk = it.block.getBoundingClientRect(), h = it.elm.offsetHeight;
+      const stick = anchor.top < head && blk.bottom > head + h + 20;
+      if (stick !== it.elm.classList.contains('fx')){
+        if (stick){ it.ph.style.height = h + 'px'; it.ph.classList.add('on'); it.elm.classList.add('fx'); }
+        else { it.elm.classList.remove('fx'); it.ph.classList.remove('on'); }
+      }
+    }
+  }
+  const req = () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  addEventListener('hashchange', () => { items.forEach(it => { it.elm.classList.remove('fx'); it.ph.classList.remove('on'); }); req(); });
+  window.__stickUpdate = req;
+})();
 
 /* ---------- тема ---------- */
 (function(){
