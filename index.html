@@ -435,6 +435,58 @@ nav.tabs{left:0!important;right:0!important;margin:0 auto;transform:none!importa
 .pv-sticky.fx{width:min(100vw,480px);z-index:15}
 .stick-ph{display:none}
 .stick-ph.on{display:block}
+
+/* ===== каркас приложения: прокручивается только середина ===== */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.app{height:var(--app-h,100vh);min-height:0!important;display:flex;flex-direction:column;overflow:hidden}
+@supports (height:100dvh){.app{height:var(--app-h,100dvh)}}
+.app>header{position:relative!important;flex:none}
+.app>main{width:100%;max-width:none;margin:0;align-self:stretch;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:28px!important}
+nav.tabs{position:relative!important;flex:none;left:auto!important;right:auto!important;bottom:auto!important;margin:4px 12px calc(10px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:none!important;transform:none!important}
+.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+/* живая надпись */
+.live{flex-direction:column;align-items:stretch;gap:10px;padding:14px 14px 12px}
+.live-txt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2px;font-size:21px;line-height:1.35;min-height:30px;text-align:center}
+.live-txt .ps{justify-self:end;text-align:right;padding:0 3px;overflow-wrap:anywhere;min-width:0}
+.live-txt .pe{justify-self:start;text-align:left;padding:0 3px;overflow-wrap:anywhere;min-width:0}
+.live-txt .pw{justify-self:center;max-width:62vw;overflow-wrap:anywhere;padding:0 2px}
+.live-txt .empty{background:transparent!important;padding:0}
+.live-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+.live-foot .legend{margin:0;justify-content:flex-start}
+.nw{font-style:normal;display:inline-block;animation:nw .55s var(--spring)}
+@keyframes nw{0%{transform:translateY(-10px) scale(.2);opacity:0;filter:blur(3px)}60%{transform:translateY(2px) scale(1.25);opacity:1;filter:none}100%{transform:none}}
+.rm{animation:rm .4s ease}
+@keyframes rm{0%{transform:scale(1)}35%{transform:scale(.82);opacity:.45}100%{transform:scale(1);opacity:1}}
+/* заставка пока рисуются обои */
+.wcard{background:linear-gradient(100deg,#F1E7E0 30%,#FAF4EF 50%,#F1E7E0 70%);background-size:300% 100%;animation:shim 1.4s linear infinite}
+html[data-theme=dark] .wcard{background:linear-gradient(100deg,#2A2333 30%,#3A3045 50%,#2A2333 70%);background-size:300% 100%}
+@keyframes shim{from{background-position:100% 0}to{background-position:-100% 0}}
+
+/* приветствие */
+.hello{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px 12px 12px 14px;border-radius:20px;background:linear-gradient(135deg,#FBE3E6,#F3E7FA);box-shadow:var(--shadow);animation:up .6s var(--spring);cursor:pointer}
+.hello[hidden]{display:none}
+.hello-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--accent-ink);font-weight:800;font-size:18px;box-shadow:0 4px 12px rgba(212,147,162,.3)}
+.hello-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.hello-tx b{font-size:16px}
+.hello-tx span{font-size:13px;color:var(--muted)}
+.hello-x{flex:none;width:30px;height:30px;border-radius:50%;color:var(--muted);font-size:20px}
+html[data-theme=dark] .hello{background:linear-gradient(135deg,#4A2A45,#2E2A52)}
+html[data-theme=dark] .hello-av{background:#2F2739;color:#FFC2D6}
+.welcome{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 70% at 80% 0%,#FBD9E2,transparent 60%),radial-gradient(100% 60% at 0% 100%,#E9DDF8,transparent 60%),#FBF6F1}
+.welcome[hidden]{display:none}
+html[data-theme=dark] .welcome{background:radial-gradient(120% 70% at 80% 0%,#4A2A45,transparent 60%),radial-gradient(100% 60% at 0% 100%,#2E2A52,transparent 60%),#1F1A26}
+.welcome.bye{animation:wlbye .5s ease forwards}
+@keyframes wlbye{to{opacity:0;transform:scale(1.04)}}
+.wl-card{width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:12px;animation:up .7s var(--spring)}
+.wl-logo{width:72px;height:72px;margin:0 auto 6px;animation:floaty 4s ease-in-out infinite;filter:drop-shadow(0 8px 18px rgba(212,147,162,.45))}
+.wl-card h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;margin:0}
+.wl-card p{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.45}
+.wl-card label{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--accent-ink)}
+.wl-card .inp{text-align:center;font-size:20px!important;padding:15px}
+.wl-go{justify-content:center;padding:15px;font-size:16px;transition:opacity .3s,transform .25s var(--spring)}
+.wl-go:disabled{opacity:.4}
+.wl-stars{position:absolute;inset:0;pointer-events:none}
+.wl-stars i{position:absolute;color:var(--accent);animation:twk 3s ease-in-out infinite;font-style:normal}
 </style>
 </head>
 <body>
@@ -447,6 +499,11 @@ nav.tabs{left:0!important;right:0!important;margin:0 auto;transform:none!importa
 </header>
 
 <main class="wrap">
+<div class="hello" id="hello" hidden>
+  <div class="hello-av" id="helloAv">L</div>
+  <div class="hello-tx"><b id="helloName"></b><span>Скорее всего, тебя пригласила Айна 🤍</span></div>
+  <button class="hello-x" id="helloX" aria-label="Скрыть">×</button>
+</div>
 
 <!-- ОБОИ -->
 <section id="wall">
@@ -493,9 +550,11 @@ nav.tabs{left:0!important;right:0!important;margin:0 auto;transform:none!importa
   <div class="block">
     <div class="live" id="live">
       <div class="live-txt" id="nResult"></div>
-      <button class="live-copy" id="copyBtn" aria-label="Скопировать">Копировать</button>
+      <div class="live-foot">
+        <div class="legend"><span class="lg s">начало</span><span class="lg w">слово</span><span class="lg e">конец</span></div>
+        <button class="live-copy" id="copyBtn" aria-label="Скопировать">⧉ Копировать</button>
+      </div>
     </div>
-    <div class="legend"><span class="lg s">начало</span><span class="lg w">слово</span><span class="lg e">конец</span></div>
 
     <div class="card step">
       <div class="sh"><b>1</b><div><h3>Напиши слово</h3><p>Имя, ник или любое слово</p></div></div>
@@ -609,9 +668,9 @@ nav.tabs{left:0!important;right:0!important;margin:0 auto;transform:none!importa
   </div>
 </section>
 </main>
+<nav class="tabs mobile-nav" id="tabsBottom"></nav>
 </div>
 
-<nav class="tabs mobile-nav" id="tabsBottom"></nav>
 
 <div class="lb" id="lb"><canvas id="lbCanvas"></canvas><div class="row"><button class="pill ghost" id="lbClose">Закрыть</button><button class="pill" id="lbDl">↓ Скачать</button></div></div>
 <div class="modal" id="iosModal"><div class="card">
@@ -637,6 +696,17 @@ nav.tabs{left:0!important;right:0!important;margin:0 auto;transform:none!importa
       <button class="pill ghost" id="pvClose">Закрыть</button>
       <button class="pill" id="pvSave">↓ Сохранить</button>
     </div>
+  </div>
+</div>
+<div class="welcome" id="welcome" hidden>
+  <div class="wl-stars"></div>
+  <div class="wl-card">
+    <svg class="wl-logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="wlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3E6"/><stop offset="1" stop-color="#F2BFC0"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#wlg)"/><path d="M19 8.5c.9 6.2 3.3 8.6 9.5 9.5-6.2.9-8.6 3.3-9.5 9.5-.9-6.2-3.3-8.6-9.5-9.5 6.2-.9 8.6-3.3 9.5-9.5z" fill="#fff"/><path d="M29 6.5c.4 2.4 1.2 3.2 3.6 3.6-2.4.4-3.2 1.2-3.6 3.6-.4-2.4-1.2-3.2-3.6-3.6 2.4-.4 3.2-1.2 3.6-3.6z" fill="#D493A2"/></svg>
+    <h1>Добро пожаловать в Lumi</h1>
+    <p>Обои, иконки, красивые надписи и трекер — всё в одном месте ✧</p>
+    <label for="wlName">Как тебя зовут?</label>
+    <input class="inp" id="wlName" maxlength="24" placeholder="Твоё имя" autocomplete="given-name" enterkeyhint="done">
+    <button class="pill wl-go" id="wlGo" disabled>Продолжить ✨</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -708,7 +778,7 @@ const TABS = [
   { id: 'name', name: 'Надпись', icon: '<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M5 20h14"/>' },
   { id: 'track', name: 'Трекер', icon: '<rect x="3.5" y="4" width="17" height="17" rx="4"/><path d="M8 12.5l2.7 2.7L16 10"/>' },
 ];
-const inited = {};
+const inited = {}, scrollMem = {};
 let curTab = -1;
 const REVEAL = '.head, .chips, .row2, .card, .wcard, .ibox, .hrow, .tasks li, .field, .symgrid, .preview, details';
 let revIO = null;
@@ -724,20 +794,21 @@ function revealAll(root){ $$('.rv', root).forEach(x => x.classList.add('in')); }
 function showTab(id){
   if (!TABS.find(t => t.id === id)) id = 'wall';
   const idx = TABS.findIndex(t => t.id === id), dir = curTab < 0 || idx >= curTab ? 'from-r' : 'from-l', changed = idx !== curTab;
+  const mainEl = $('main'); if (curTab >= 0 && changed) scrollMem[TABS[curTab].id] = mainEl.scrollTop;
   curTab = idx;
   $$('nav.tabs').forEach(n => n.style.setProperty('--i', idx));
   $$('section').forEach(s => { const on = s.id === id; s.classList.toggle('on', on); if (on && changed){ s.classList.remove('from-r', 'from-l'); void s.offsetWidth; s.classList.add(dir); } });
   $$('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
   if (!inited[id]) { inited[id] = true; ({ wall: initWall, icons: initIcons, name: initName, track: initTrack })[id](); }
   if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
-  window.scrollTo({ top: 0 });
+  if (changed) $('main').scrollTop = scrollMem[id] || 0;
   if (changed){ reveal($('#' + id)); setTimeout(() => revealAll($('#' + id)), 1400); }
 }
 for (const nav of [$('#tabsBottom')]) {
   nav.appendChild(el('span', { class: 'ind' }));
   for (const t of TABS) {
     const b = el('button', { 'data-tab': t.id }, `<svg viewBox="0 0 24 24">${t.icon}</svg><span>${t.name}</span>`);
-    b.onclick = () => { buzz(); showTab(t.id); };
+    b.onclick = () => { buzz(); if (TABS[curTab] && TABS[curTab].id === t.id) { $('main').scrollTo({ top: 0, behavior: 'smooth' }); return; } showTab(t.id); };
     nav.appendChild(b);
   }
 }
@@ -1063,14 +1134,19 @@ function drawName(canvas, scale){
   bgGrad(ctx, W, H, p);
   for (let i = 0; i < 4; i++) blob(ctx, r() * W, r() * H, Math.max(W, H) * (.35 + r() * .3), p.acc[i % 4], .5);
   if (nState.spark){ for (let i = 0; i < 16; i++){ ctx.fillStyle = hexA(i % 2 ? p.ink : p.acc[2], .35 + r() * .4); sparkle(ctx, r() * W, r() * H, W * (.008 + r() * .02)); } }
-  const text = fullText(), color = nState.color === 'auto' ? p.ink : nState.color;
+  const LSd = LSTYLES[nState.lstyle] || LSTYLES[0], tS = nState.start, tW = LSd.f(nState.text), tE = nState.end;
+  const color = nState.color === 'auto' ? p.ink : nState.color;
   let fs = W * .14 * nState.size / 100;
-  ctx.font = fontStr(f, fs);
-  while (ctx.measureText(text).width > W * .88 && fs > 12){ fs *= .95; ctx.font = fontStr(f, fs); }
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = color;
+  const measure = () => { ctx.font = fontStr(f, fs); const ws = ctx.measureText(tS).width, ww = ctx.measureText(tW).width, we = ctx.measureText(tE).width; return { ws, ww, we, half: Math.max(ws + ww / 2, we + ww / 2) }; };
+  let m = measure();
+  while (m.half * 2 > W * .9 && fs > 12){ fs *= .95; m = measure(); }
+  ctx.textBaseline = 'middle'; ctx.fillStyle = color;
   ctx.shadowColor = 'rgba(0,0,0,.10)'; ctx.shadowBlur = fs * .12; ctx.shadowOffsetY = fs * .03;
-  const cy = H * (nState.fmt === 'square' ? .5 : .5) - (nState.sub ? fs * .25 : 0);
-  ctx.fillText(text, W / 2, cy);
+  const cy = H * .5 - (nState.sub ? fs * .25 : 0);
+  ctx.textAlign = 'center'; ctx.fillText(tW, W / 2, cy);
+  ctx.textAlign = 'right'; ctx.fillText(tS, W / 2 - m.ww / 2, cy);
+  ctx.textAlign = 'left'; ctx.fillText(tE, W / 2 + m.ww / 2, cy);
+  ctx.textAlign = 'center';
   if (nState.sub){
     let ss = Math.max(W * .032, fs * .26); ctx.font = `600 ${ss}px 'Nunito', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif`;
     while (ctx.measureText(nState.sub).width > W * .85 && ss > 10){ ss *= .95; ctx.font = `600 ${ss}px 'Nunito', sans-serif`; }
@@ -1082,7 +1158,19 @@ let nRaf;
 async function updateName(){
   store.set('lumi.name', nState);
   const LS = LSTYLES[nState.lstyle] || LSTYLES[0], word = LS.f(nState.text);
-  $('#nResult').innerHTML = (nState.start || nState.text || nState.end) ? `<span class="ps">${esc(nState.start)}</span><span class="pw">${esc(word)}</span><span class="pe">${esc(nState.end)}</span>` : '<span class="muted">напиши слово ↓</span>';
+  const prev = updateName.prev || { s: nState.start, w: word, e: nState.end };
+  const part = (cls, o, n) => {
+    const a = graphemes(o), b = graphemes(n); let i = 0, j = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+    const added = b.slice(i, b.length - j), removed = a.length - i - j > 0;
+    const html = esc(b.slice(0, i).join('')) + added.map(g => `<i class="nw">${esc(g)}</i>`).join('') + esc(b.slice(b.length - j).join(''));
+    return `<span class="${cls}${removed && !added.length ? ' rm' : ''}${n ? '' : ' empty'}">${html || (cls === 'pw' ? '' : '')}</span>`;
+  };
+  $('#nResult').innerHTML = (nState.start || nState.text || nState.end)
+    ? part('ps', prev.s, nState.start) + part('pw', prev.w, word) + part('pe', prev.e, nState.end)
+    : '<span></span><span class="muted">напиши слово ↓</span><span></span>';
+  updateName.prev = { s: nState.start, w: word, e: nState.end };
   const mw = $('#midWord'); if (mw) mw.textContent = word || 'слово';
   const f = FONTS[nState.font];
   try { await document.fonts.load(fontStr(f, 40), fullText()); if (nState.sub) await document.fonts.load("600 20px 'Nunito'"); } catch(e){}
@@ -1277,6 +1365,9 @@ function initTrack(){
   renderAll();
 }
 
+/* ---------- высота экрана (iPhone) ---------- */
+(function(){ const set = () => document.documentElement.style.setProperty('--app-h', innerHeight + 'px'); set(); addEventListener('resize', set); addEventListener('orientationchange', () => setTimeout(set, 300)); })();
+
 /* ---------- закрепление без position:sticky ---------- */
 (function(){
   const items = [];
@@ -1304,9 +1395,38 @@ function initTrack(){
   }
   const req = () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', req, { passive: true });
+  $('main').addEventListener('scroll', req, { passive: true });
   addEventListener('resize', req);
   addEventListener('hashchange', () => { items.forEach(it => { it.elm.classList.remove('fx'); it.ph.classList.remove('on'); }); req(); });
   window.__stickUpdate = req;
+})();
+
+/* ---------- имя и приветствие ---------- */
+(function(){
+  const KEY = 'lumi.user';
+  let user = ''; try { user = localStorage.getItem(KEY) || ''; } catch(e){}
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const showHello = () => {
+    $('#helloName').textContent = `О, привет, ${user}! ✨`;
+    $('#helloAv').textContent = graphemes(user)[0] || '✧';
+    $('#hello').hidden = false;
+  };
+  const wl = $('#welcome'), inp = $('#wlName'), go = $('#wlGo');
+  const st = $('.wl-stars'); ['✧','⋆','♡','✦','˚','✧','⋆','♡'].forEach((c, i) => { const x = el('i'); x.textContent = c; x.style.left = (8 + Math.random() * 84) + '%'; x.style.top = (6 + Math.random() * 88) + '%'; x.style.fontSize = (12 + Math.random() * 14) + 'px'; x.style.animationDelay = (i * .35) + 's'; st.appendChild(x); });
+  const openWelcome = () => { wl.hidden = false; wl.classList.remove('bye'); inp.value = user; go.disabled = !inp.value.trim(); setTimeout(() => inp.focus(), 400); };
+  inp.oninput = () => { go.disabled = !inp.value.trim(); };
+  const submit = () => {
+    const v = cap(inp.value.trim().replace(/\s+/g, ' ')); if (!v) return;
+    const first = !user; user = v; try { localStorage.setItem(KEY, user); } catch(e){}
+    buzz(); inp.blur(); wl.classList.add('bye'); setTimeout(() => { wl.hidden = true; }, 480);
+    showHello();
+    if (first && nState.text === 'Lumi'){ nState.text = user; const t = $('#nText'); if (t) t.value = user; if (inited.name) updateName(); else store.set('lumi.name', nState); }
+    setTimeout(() => { toast(`Привет, ${user}! 🤍`); confetti(); }, 350);
+  };
+  go.onclick = submit; inp.onkeydown = e => { if (e.key === 'Enter') submit(); };
+  $('#hello').onclick = e => { if (e.target.closest('#helloX')) return; openWelcome(); };
+  $('#helloX').onclick = () => { const h = $('#hello'); h.style.transition = 'opacity .3s, transform .3s'; h.style.opacity = 0; h.style.transform = 'translateY(-8px)'; setTimeout(() => { h.hidden = true; h.style.opacity = ''; h.style.transform = ''; }, 300); };
+  if (user) showHello(); else openWelcome();
 })();
 
 /* ---------- тема ---------- */
@@ -1341,7 +1461,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEve
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 showTab(location.hash.slice(1) || 'wall');
-addEventListener('load', () => setTimeout(() => scrollTo(0, 0), 0));
+
 addEventListener('hashchange', () => showTab(location.hash.slice(1)));
 </script>
 </body>
